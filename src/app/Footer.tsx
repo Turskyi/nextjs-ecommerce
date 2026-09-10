@@ -5,11 +5,8 @@ import {
   DEFAULT_CURRENCY_SYMBOL,
   FLICKR,
   INSTAGRAM,
-  MACOS_ZIP_URL,
-  TESTFLIGHT_URL,
+  IOS_APP_STORE_URL,
 } from '../../constants';
-import macOsBadgePath from '../../assets/images/mac_os_badge.png';
-import testFlightBadgePath from '../../assets/images/test_flight_badge.png';
 
 export default function Footer() {
   return (
@@ -99,25 +96,13 @@ export default function Footer() {
             />
           </a>
           <a
-            href={MACOS_ZIP_URL}
+            href={IOS_APP_STORE_URL}
             target="_blank"
             style={{ alignSelf: 'center', paddingLeft: '16px' }}
           >
             <Image
-              src={macOsBadgePath}
-              alt="Download for macOS"
-              width={208}
-              height={40}
-            />
-          </a>
-          <a
-            href={TESTFLIGHT_URL}
-            target="_blank"
-            style={{ alignSelf: 'center', paddingLeft: '16px' }}
-          >
-            <Image
-              src={testFlightBadgePath}
-              alt="Download on TestFlight"
+              src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+              alt="Download on the App Store"
               width={208}
               height={40}
             />

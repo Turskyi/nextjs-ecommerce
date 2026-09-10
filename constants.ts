@@ -13,5 +13,4 @@ export const DEFAULT_CURRENCY_SYMBOL = '€';
  * source of truth for pricing. Using en-CA (Canada) would imply CAD formatting.
  */
 export const DEFAULT_LOCALE = 'en-IE';
-export const MACOS_ZIP_URL = 'https://github.com/Turskyi/anartiststore/releases/download/1.0.7/anartiststore.zip';
-export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/CAWv7eC2';
+export const IOS_APP_STORE_URL = 'https://apps.apple.com/ca/app/annas-artistic-store/id6743679208';
