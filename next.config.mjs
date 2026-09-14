@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
+console.log('Node.js version:', process.version);
 const nextConfig = {
-  serverActions: {
-    bodySizeLimit: '4.5mb',
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '4.5mb',
+    },
   },
   images: {
     unoptimized: true,
