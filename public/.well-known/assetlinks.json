@@ -1,13 +1,15 @@
 [
   {
     "relation": [
-      "delegate_permission/common.handle_all_urls"
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
     ],
     "target": {
       "namespace": "android_app",
       "package_name": "store.anartist.anartiststore",
       "sha256_cert_fingerprints": [
-        "AF:83:E3:8B:0A:0D:0A:D4:A8:EA:FF:A8:51:3E:C0:6B:50:68:E9:92:29:C7:FF:C7:30:95:5F:70:9D:4E:4B:6F"
+        "AF:83:E3:8B:0A:0D:0A:D4:A8:EA:FF:A8:51:3E:C0:6B:50:68:E9:92:29:C7:FF:C7:30:95:5F:70:9D:4E:4B:6F",
+        "1E:9F:F5:63:6F:9A:47:68:EA:DE:CA:2B:CB:98:EC:88:BB:87:5D:2C:80:F2:84:BD:8A:C9:69:92:C9:89:41:F0"
       ]
     }
   }
