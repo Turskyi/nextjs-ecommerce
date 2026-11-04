@@ -32,20 +32,6 @@ export default function RootLayout({
   return (
     <html lang='en' style={{ backgroundColor: '#FEDBD0' }}>
       <Head>
-        {/* Google tag (gtag.js) */}
-        <Script
-          async
-          src='https://www.googletagmanager.com/gtag/js?id=G-2ECQCLSS2E'
-        />
-        <Script id='gtag-init'>
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-2ECQCLSS2E');
-          `}
-        </Script>
         <title>{`${metadata.title}`}</title>
         <meta property='twitter:card' content='summary_large_image' />
         <meta
@@ -82,6 +68,20 @@ export default function RootLayout({
         />
         <meta property='fb:app_id' content='433879415973046' />
       </Head>
+      {/* Google tag (gtag.js) */}
+      <Script
+        async
+        src='https://www.googletagmanager.com/gtag/js?id=G-2ECQCLSS2E'
+      />
+      <Script id='gtag-init'>
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-2ECQCLSS2E');
+        `}
+      </Script>
       <body className={fontFamily.className}>
         <SessionProvider>
           <Navbar />
