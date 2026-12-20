@@ -1,6 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db/prisma';
 
+const ALLOWED_ORIGINS = [
+  'https://anna-ecommerce.web.app',
+  'https://anartist.turskyi.com',
+  'https://uk.anartist.turskyi.com',
+  'https://pl.anartist.turskyi.com',
+  'https://en.anartist.turskyi.com',
+  'https://es.anartist.turskyi.com',
+];
+
+function isOriginAllowed(origin: string): boolean {
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  return /^https:\/\/[a-z0-9-]+\.anartist\.turskyi\.com$/i.test(origin);
+}
+
+function getCorsHeaders(origin: string | null) {
+  const allowedOrigin =
+    origin && isOriginAllowed(origin)
+      ? origin
+      : ALLOWED_ORIGINS[0];
+
+  return {
+    'Access-Control-Allow-Origin': allowedOrigin,
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+}
+
 export async function GET(request: NextRequest) {
   const url = new URL(request.nextUrl);
   const page = url.searchParams.get('page');
@@ -26,29 +54,20 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  // Add CORS headers to the response.
-  const headers = {
-    // Allow requests from another origin.
-    'Access-Control-Allow-Origin': 'https://anna-ecommerce.web.app',
-    // Allow GET and OPTIONS requests.
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    // Allowed headers.
-    'Access-Control-Allow-Headers': 'Content-Type',
-  };
+  const origin = request.headers.get('origin');
+  const headers = getCorsHeaders(origin);
 
-  return NextResponse.json({ products, totalPages }, { headers: headers });
+  return NextResponse.json({ products, totalPages }, { headers });
 }
 
-// Add an OPTIONS handler to respond to preflight requests.
+// Respond to preflight OPTIONS requests
 export async function OPTIONS(request: NextRequest) {
+  const origin = request.headers.get('origin');
   const headers = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    ...getCorsHeaders(origin),
     'Access-Control-Max-Age': '86400',
   };
 
-  return new NextResponse(null, {
-    headers: headers,
-  });
+  return new NextResponse(null, { headers });
 }
+
