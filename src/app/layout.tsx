@@ -1,26 +1,69 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Rubik } from 'next/font/google';
 import './globals.css';
 import Navbar from './Navbar/Navbar';
 import Footer from './Footer';
 import SessionProvider from './SessionProvider';
-import Head from 'next/head';
 import Script from 'next/script';
 import { APP_NAME, DOMAIN, AUTHOR } from '../../constants';
 
 const fontFamily = Rubik({ subsets: ['latin'] });
 
-// Define domain as a constant
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  title: `${APP_NAME} - Handmade Art and Paintings`,
-  description: `Discover unique handmade art and paintings that spark imagination (${APP_NAME}).`,
+  title: {
+    default: `${APP_NAME} - Handmade Art and Paintings`,
+    template: `%s - ${APP_NAME}`,
+  },
+  description: `Discover unique handmade art and paintings that spark imagination (${APP_NAME}). Original artwork, acrylic paintings, and canvas art for sale.`,
   metadataBase: new URL(DOMAIN),
+  authors: [{ name: AUTHOR }],
+  keywords: [
+    'handmade art',
+    'image artwork',
+    'original paintings',
+    'art for sale',
+    'acrylic painting',
+    'canvas art',
+    'fine art',
+    'handmade paintings',
+    APP_NAME,
+    AUTHOR,
+  ],
+  alternates: {
+    canonical: DOMAIN,
+  },
   openGraph: {
+    title: `${APP_NAME} - Handmade Art and Paintings`,
+    description: `Discover unique handmade art and paintings that spark imagination (${APP_NAME}).`,
+    url: DOMAIN,
+    siteName: APP_NAME,
+    type: 'website',
     images: [
-      `${DOMAIN}/opengraph-image.png`,
-      { url: `${DOMAIN}/opengraph-image.png` },
+      {
+        url: `${DOMAIN}/opengraph-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'Handmade art and paintings.',
+      },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${APP_NAME} - Handmade Art and Paintings`,
+    description: `Discover unique handmade art and paintings that spark imagination (${APP_NAME}).`,
+    images: [`${DOMAIN}/opengraph-image.png`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  other: {
+    'fb:app_id': '433879415973046',
   },
 };
 
@@ -31,43 +74,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' style={{ backgroundColor: '#FEDBD0' }}>
-      <Head>
-        <title>{`${metadata.title}`}</title>
-        <meta property='twitter:card' content='summary_large_image' />
-        <meta
-          property='twitter:image'
-          content={`${DOMAIN}/opengraph-image.png`}
-        />
-        <meta name='description' content={metadata.description || ''} />
-        <meta property='og:title' content={metadata.title?.toString() || ''} />
-        <meta property='og:description' content={metadata.description || ''} />
-        <meta property='og:image' content={`${DOMAIN}/opengraph-image.png`} />
-        <meta property='og:image:type' content='image/png' />
-        <meta
-          property='og:image:url'
-          content={`${DOMAIN}/opengraph-image.png`}
-        />
-        <meta
-          property='og:image:secure_url'
-          content={`${DOMAIN}/opengraph-image.png`}
-        />
-        <meta property='og:image:width' content='1200' />
-        <meta property='og:image:height' content='630' />
-        <meta property='og:url' content={DOMAIN} />
-        <meta property='og:type' content='website' />
-        <meta name='viewport' content='width=device-width, initial-scale=1' />
-        <meta name='author' content={AUTHOR} />
-        <meta
-          name='keywords'
-          content='TypeScript, e-commerce, painting, handmade, art, acrylic painting, canvas art'
-        />
-        <meta http-equiv='refresh' content='30' />
-        <meta
-          property='og:image:alt'
-          content='Handmade art and paintings.'
-        />
-        <meta property='fb:app_id' content='433879415973046' />
-      </Head>
       {/* Google tag (gtag.js) */}
       <Script
         async
@@ -107,3 +113,4 @@ export default function RootLayout({
     </html>
   );
 }
+
